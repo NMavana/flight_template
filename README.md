@@ -20,6 +20,22 @@ composer start
 Ouvrez [http://localhost:8000](http://localhost:8000). Pour désactiver Tracy
 sur le serveur PHP local, définissez `APP_DEBUG=false` dans `.env`.
 
+## Installer le modèle avec le paquet Debian
+
+Téléchargez le paquet
+[`flight-init_1.0.0_all.deb`](https://github.com/NMavana/flight_template/releases/download/v1.0.0/flight-init_1.0.0_all.deb),
+puis installez-le :
+
+```bash
+sudo apt install ./flight-init_1.0.0_all.deb
+flight-init
+```
+
+La commande demande un nom de projet et crée un dossier portant ce nom dans le
+répertoire courant. Elle refuse les noms invalides et ne remplace jamais un
+dossier existant. Dans le nouveau dossier, lancez `composer install` pour
+installer les dépendances.
+
 ## Structure du projet
 
 ```text
