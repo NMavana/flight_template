@@ -1,0 +1,7 @@
+/vendor/
+/composer.lock
+/.vscode/
+/.vagrant/
+/.env
+/app/log/*
+!/app/log/.gitkeep
