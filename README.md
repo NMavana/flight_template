@@ -5,6 +5,8 @@
 ![FlightPHP 3](https://img.shields.io/badge/FlightPHP-3-1E90FF)
 ![Vues PHP natives](https://img.shields.io/badge/Vues-PHP%20natives-8892BF)
 ![Licence MIT](https://img.shields.io/badge/Licence-MIT-green)
+![Linux-first](https://img.shields.io/badge/Linux--first-ready-FCC624?logo=linux&logoColor=black)
+![Génération hors ligne](https://img.shields.io/badge/G%C3%A9n%C3%A9ration-hors%20ligne-2ea44f)
 
 Application minimale construite avec FlightPHP, une structure MVC simple et
 des vues PHP natives. La page d'accueil affiche « Welcome on Flight ».
