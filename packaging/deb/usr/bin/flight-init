@@ -1,0 +1,36 @@
+#!/bin/sh
+set -eu
+
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+TEMPLATE_DIR="$SCRIPT_DIR/../share/flight-init/template"
+
+printf 'Nom du projet à créer (lettres, chiffres, points, tirets ou soulignés) : '
+if ! IFS= read -r project_name; then
+    printf 'Erreur : aucun nom de projet fourni.\n' >&2
+    exit 1
+fi
+
+case "$project_name" in
+    ''|.|..|[!A-Za-z0-9]*|*[!A-Za-z0-9._-]*)
+        printf 'Erreur : nom invalide. Commencez par une lettre ou un chiffre et utilisez uniquement lettres, chiffres, points, tirets ou soulignés.\n' >&2
+        exit 1
+        ;;
+esac
+
+project_dir="./$project_name"
+if [ -e "$project_dir" ]; then
+    printf 'Erreur : le chemin "%s" existe déjà; aucun fichier n’a été modifié.\n' "$project_dir" >&2
+    exit 1
+fi
+
+if [ ! -f "$TEMPLATE_DIR/composer.json" ] \
+    || [ ! -f "$TEMPLATE_DIR/README.md" ]; then
+    printf 'Erreur : le modèle FlightPHP embarqué est introuvable ou incomplet.\n' >&2
+    exit 1
+fi
+
+mkdir "$project_dir"
+cp -a "$TEMPLATE_DIR/." "$project_dir/"
+
+printf 'Projet créé dans "%s".\n' "$project_dir"
+printf 'Pour continuer : cd "%s" puis composer install.\n' "$project_dir"

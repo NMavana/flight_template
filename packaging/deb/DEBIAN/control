@@ -1,0 +1,9 @@
+Package: flight-init
+Version: 1.0.1
+Section: devel
+Priority: optional
+Architecture: all
+Maintainer: NMavana <239821390+NMavana@users.noreply.github.com>
+Description: Initialise un projet à partir du modèle FlightPHP
+ Installe la commande flight-init, qui crée un dossier de projet
+ avec le modèle MVC FlightPHP inclus dans le paquet.

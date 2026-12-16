@@ -23,7 +23,7 @@ sur le serveur PHP local, définissez `APP_DEBUG=false` dans `.env`.
 ## Installer le modèle avec le paquet Debian
 
 Téléchargez le paquet
-[`flight-init_1.0.0_all.deb`](https://github.com/NMavana/flight_template/releases/download/v1.0.0/flight-init_1.0.0_all.deb),
+[`flight-init_1.0.1_all.deb`](https://github.com/NMavana/flight_template/releases/download/v1.0.1/flight-init_1.0.1_all.deb),
 puis installez-le :
 
 ```bash
@@ -32,9 +32,11 @@ flight-init
 ```
 
 La commande demande un nom de projet et crée un dossier portant ce nom dans le
-répertoire courant. Elle refuse les noms invalides et ne remplace jamais un
-dossier existant. Dans le nouveau dossier, lancez `composer install` pour
-installer les dépendances.
+répertoire courant en copiant le modèle inclus dans le paquet; cette création
+ne nécessite pas de connexion Internet. Elle refuse les noms invalides et ne
+remplace jamais un dossier existant. Dans le nouveau dossier, lancez
+`composer install` pour installer les dépendances; cette étape peut nécessiter
+une connexion Internet.
 
 ## Structure du projet
 
